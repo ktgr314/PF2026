@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designer Portfolio</title>
+  <style>
+    :root {
+      --cyan: #3dbfcf;
+      --orange: #f5a623;
+      --dark: #2c2c2c;
+      --gray: #666;
+      --light: #f5f5f5;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Helvetica Neue', 'Hiragino Sans', 'Meiryo', sans-serif;
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    /* ナビゲーション */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid #eee;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      list-style: none;
+      padding: 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--cyan); }
+
+    /* セクション共通 */
+    section { padding: 80px 2rem; }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--cyan); }
+
+    /* ヒーロー */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e8f7f9 0%, #f0f8fa 50%, #fafefe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(61,191,207,0.15), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-content h1 {
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+    .hero-content h1 .d { color: var(--cyan); }
+    .hero-content h1 .p { color: var(--cyan); }
+    .hero-content h1 .o-dot { color: var(--orange); }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      margin-top: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+    .hero-border {
+      width: 3px;
+      height: 80px;
+      background: var(--cyan);
+      margin: 2rem auto 0;
+    }
+
+    /* About */
+    #about {
+      background: var(--white);
+    }
+    .about-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .profile-box {
+      background: var(--light);
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 8px 8px 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+    .profile-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--cyan);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .profile-box p {
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.9;
+    }
+    .tools-title {
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .tools-title span { color: var(--cyan); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .tool-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .tool-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      font-style: italic;
+    }
+    .tool-icon.ai { background: #ff7c00; color: white; }
+    .tool-icon.ps { background: #31a8ff; color: white; }
+    .tool-icon.fig { background: #1e1e1e; color: white; font-style: normal; font-size: 0.9rem; }
+    .tool-info { flex: 1; }
+    .tool-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track {
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), #5dd3df);
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+    .bar-dots {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .bar-dots span { font-size: 0.65rem; color: #aaa; }
+
+    /* Works */
+    #works { background: var(--light); }
+    .works-inner { max-width: 960px; margin: 0 auto; }
+    .work-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .work-card:last-child { margin-bottom: 0; }
+    .work-visual {
+      background: #f0f0f0;
+      min-height: 300px;
+      overflow: hidden;
+    }
+    .work-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .work-body { padding: 2.5rem; }
+    .work-tag {
+      display: inline-block;
+      background: var(--cyan);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .work-body h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .work-body p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .work-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      border-top: 1px solid #eee;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+    .work-meta-item {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.82rem;
+    }
+    .work-meta-label {
+      color: var(--cyan);
+      font-weight: 700;
+      min-width: 80px;
+    }
+    .work-meta-value { color: #555; }
+
+    /* Gallery */
+    #gallery { background: var(--white); }
+    .gallery-inner { max-width: 1000px; margin: 0 auto; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #555;
+      background: white;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* フッター */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* スクロールアニメーション */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 3rem; }
+      .work-card { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#hero">TOP</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1>
+        <span class="d">D</span>esigner<br>
+        <span class="p">P</span>ortf<span class="o-dot">o</span>li<span class="o-dot">o</span>
+      </h1>
+      <p class="hero-sub">Visual Designer / Web Designer</p>
+      <div class="hero-border"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about-inner">
+      <h2 class="section-title"><span>A</span>bout me</h2>
+
+      <div class="profile-box fade-in">
+        <span class="profile-label">Profile</span>
+        <p>
+          独学でデザインを学び、フリーランスで外注デザイン補助とコーポレートサイト作成の企画・デザイナーを経験。<br>
+          現職ではWEBマーケティング会社のデザイナーとして従事。当初はLINEマーケティングチームの専属としてLINE配信に関わる全てのビジュアルデザインを担当。その後、体制変更に伴い社内オウンドメディア・比較LP制作などにも領域を拡大。<br>
+          媒体や目的に応じたデジタル表現を行っています。
+        </p>
+      </div>
+
+      <h2 class="tools-title fade-in"><span>T</span>ools</h2>
+      <div class="tools-grid fade-in">
+        <div class="tool-item">
+          <div class="tool-icon ai">Ai</div>
+          <div class="tool-info">
+            <div class="tool-name">Illustrator</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 90%"></div></div>
+            <div class="bar-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon ps">Ps</div>
+          <div class="tool-info">
+            <div class="tool-name">Photoshop</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 80%"></div></div>
+            <div class="bar-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon fig">Fig</div>
+          <div class="tool-info">
+            <div class="tool-name">Figma</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 70%"></div></div>
+            <div class="bar-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works">
+    <div class="works-inner">
+      <h2 class="section-title"><span>W</span>orks</h2>
+
+      <!-- LINE コンテンツデザイン -->
+      <div class="work-card fade-in">
+        <div class="work-visual">
+          <img src="images/portfolio_page_3.png" alt="LINEコンテンツデザイン">
+        </div>
+        <div class="work-body">
+          <span class="work-tag">LINE / SNS</span>
+          <h3>LINEコンテンツデザイン</h3>
+          <p>
+            LINEマーケティングでは、自社LPサイトに設置する離脱ポップアップから集客するLINE公式アカウントを運営。どちらで使用する画像のデザインを担当していました。
+          </p>
+          <p>
+            LINE内で情報コンテンツ、PRなどを配信し月間100CVほどを創出。1案件、30〜50枚ほど、約20案件を作成。
+          </p>
+          <div class="work-meta">
+            <div class="work-meta-item">
+              <span class="work-meta-label">概要</span>
+              <span class="work-meta-value">症例別検眉初期検討への誘導</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">使用ツール</span>
+              <span class="work-meta-value">Adobe Illustrator</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">制作期間</span>
+              <span class="work-meta-value">2週間</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">担当</span>
+              <span class="work-meta-value">台本をもとにレイアウト・画像制作</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- オウンドメディア画像制作 -->
+      <div class="work-card fade-in" style="direction: rtl;">
+        <div class="work-visual">
+          <img src="images/portfolio_page_4.png" alt="オウンドメディア画像制作" style="direction: ltr;">
+        </div>
+        <div class="work-body" style="direction: ltr;">
+          <span class="work-tag">オウンドメディア</span>
+          <h3>オウンドメディア画像制作</h3>
+          <p>
+            SEOを主軸とした自社オウンドメディア事業にて、記事ページ内のデザイン領域を担当。検索ユーザーの関心フェーズや流入キーワードを踏まえ、情報理解を補助するビジュアル設計を行う。
+          </p>
+          <p>
+            アイキャッチ制作に加え、記事内図版や構成に関わるデザインも対応。一覧表示での視認性向上と記事クリックへの貢献が求められるポジションで制作。
+          </p>
+          <div class="work-meta">
+            <div class="work-meta-item">
+              <span class="work-meta-label">概要</span>
+              <span class="work-meta-value">アイキャッチ・記事内画像制作</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">使用ツール</span>
+              <span class="work-meta-value">Adobe Photoshop</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">制作期間</span>
+              <span class="work-meta-value">1時間〜（1案件あたり）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP制作 -->
+      <div class="work-card fade-in">
+        <div class="work-visual">
+          <img src="images/portfolio_page_5.png" alt="LP制作">
+        </div>
+        <div class="work-body">
+          <span class="work-tag">LP / Web</span>
+          <h3>LP制作</h3>
+          <p>
+            比較・検討型商材のLP制作、デザインを担当。ファーストビューから、見出し画像、図解、CTAなどのパーツの作成。
+          </p>
+          <p>
+            配色、フォント設定などのトンマナ管理から担当。安心感・清潔感を意識した配色設計を行い、専門的な内容を直感的に理解できるよう図解アイコンを制作。スマートフォン閲覧を前提に読みやすく設計。
+          </p>
+          <div class="work-meta">
+            <div class="work-meta-item">
+              <span class="work-meta-label">概要</span>
+              <span class="work-meta-value">比較LP（クマ取り手術）</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">使用ツール</span>
+              <span class="work-meta-value">Adobe Illustrator / Figma</span>
+            </div>
+            <div class="work-meta-item">
+              <span class="work-meta-label">制作期間</span>
+              <span class="work-meta-value">2週間</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="gallery-inner">
+      <h2 class="section-title"><span>G</span>allery</h2>
+      <div class="gallery-grid fade-in">
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 0% 0%;">
+          <div class="gallery-caption">美容整形・アイキャッチ</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 50% 0%;">
+          <div class="gallery-caption">医療ダイエット・アイキャッチ</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 100% 0%;">
+          <div class="gallery-caption">メンズ脱毛・アイキャッチ</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 0% 45%;">
+          <div class="gallery-caption">医療ダイエット・バナー</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 50% 45%;">
+          <div class="gallery-caption">リカバリーウェア・バナー</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 100% 45%;">
+          <div class="gallery-caption">ED治療薬・バナー</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 0% 72%;">
+          <div class="gallery-caption">格号誘導・離脱ポップアップ</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 50% 72%;">
+          <div class="gallery-caption">医療ダイエット・LINE配信画像</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 100% 72%;">
+          <div class="gallery-caption">LINE配信画像・クーポン</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 0% 100%;">
+          <div class="gallery-caption">LINE配信画像・アンケート結果</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 50% 100%;">
+          <div class="gallery-caption">LINE配信画像・ショット表紙</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/portfolio_page_6.png" alt="Gallery" style="object-position: 100% 100%;">
+          <div class="gallery-caption">LINE配信画像・診断結果</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designer Portfolio &mdash; Visual Designer / Web Designer</p>
+  </footer>
+
+  <script>
+    // スクロールアニメーション
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
